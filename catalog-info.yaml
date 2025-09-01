@@ -1,0 +1,41 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: "adregis-quarkus-app"
+  description: "A cool adregis app"
+  annotations:
+    argocd/app-selector: rht-gitops.com/janus-argocd=adregis-quarkus-app-bootstrap
+    backstage.io/kubernetes-id: adregis-quarkus-app
+    janus-idp.io/tekton: adregis-quarkus-app
+    backstage.io/source-location: url:https://gitlab-gitlab.apps.cluster-ntdhs.ntdhs.sandbox1224.opentlc.com/development/adregis-quarkus-app
+    backstage.io/techdocs-ref: url:https://gitlab-gitlab.apps.cluster-ntdhs.ntdhs.sandbox1224.opentlc.com/development/adregis-quarkus-app
+    gitlab.com/project-slug: development/adregis-quarkus-app
+    quay.io/repository-slug: "quayadmin/adregis-quarkus-app"
+  tags:
+    - java
+    - quarkus
+  links:
+    - url: https://devspaces.apps.cluster-ntdhs.ntdhs.sandbox1224.opentlc.com/#https://gitlab-gitlab.apps.cluster-ntdhs.ntdhs.sandbox1224.opentlc.com/development/adregis-quarkus-app
+      title: OpenShift Dev Spaces (VS Code)
+      icon: web
+    - url: https://devspaces.apps.cluster-ntdhs.ntdhs.sandbox1224.opentlc.com/#https://gitlab-gitlab.apps.cluster-ntdhs.ntdhs.sandbox1224.opentlc.com/development/adregis-quarkus-app?che-editor=che-incubator/che-idea/latest
+      title: OpenShift Dev Spaces (JetBrains IntelliJ)
+      icon: web
+spec:
+  type: service
+  lifecycle: production
+  owner: "user1"
+  providesApis:
+    - "adregis-quarkus-app"
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: "adregis-quarkus-app"
+  description: "A cool adregis app"
+spec:
+  type: openapi
+  lifecycle: production
+  owner: "user1"
+  definition:
+    $text: ./openapi.yaml
